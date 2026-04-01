@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>In the Matter of Das v. Choudhury — Loan Agreement</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a1208;--ink-mid:#3b2e1a;--ink-light:#6b5a3e;
+  --parch:#f5f0e8;--parch-d:#ede5d0;--parch-dd:#d9cdb4;
+  --gold:#8b6914;--gold-l:#c9a84c;--gold-ll:#e8d49a;
+  --red:#8b1a1a;--border:#b8a882;--rule:#c4b48a;
+  --bg:#1e1508;
+}
+html{font-size:16px;scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,0,0,0.07) 39px,rgba(0,0,0,0.07) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(0,0,0,0.04) 39px,rgba(0,0,0,0.04) 40px);
+  min-height:100vh;
+  font-family:'Libre Baskerville',Georgia,serif;
+  color:var(--ink);
+  overflow-x:hidden;
+}
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(20,12,3,0.97);
+  border-bottom:1px solid var(--gold);
+  display:flex;align-items:center;gap:0;
+  backdrop-filter:blur(8px);
+}
+.nav-brand{
+  font-family:'IM Fell English',serif;font-size:0.9rem;color:var(--gold-l);
+  padding:0.75rem 1.25rem;border-right:1px solid rgba(139,105,20,0.35);
+  white-space:nowrap;letter-spacing:0.04em;flex-shrink:0;
+}
+.nav-steps{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;}
+.nav-steps::-webkit-scrollbar{display:none;}
+.nav-step{
+  font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(201,168,76,0.45);padding:0.75rem 1rem;
+  border-right:1px solid rgba(139,105,20,0.2);cursor:pointer;white-space:nowrap;
+  transition:color 0.2s,background 0.2s;display:flex;align-items:center;gap:0.5rem;position:relative;
+}
+.nav-step:hover{color:var(--gold-l);background:rgba(139,105,20,0.08);}
+.nav-step.active{color:var(--gold-ll);background:rgba(139,105,20,0.15);}
+.nav-step.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold-l);}
+.nav-step.done{color:rgba(201,168,76,0.6);}
+.nav-step .step-n{width:16px;height:16px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:0.55rem;flex-shrink:0;}
+.nav-step.done .step-n{background:var(--gold);border-color:var(--gold);color:#1a1208;}
+.nav-print{padding:0.6rem 1rem;margin:0.25rem 0.5rem;font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-l);background:transparent;border:1px solid var(--gold);border-radius:2px;cursor:pointer;transition:background 0.18s,color 0.18s;white-space:nowrap;flex-shrink:0;}
+.nav-print:hover{background:var(--gold);color:#1a1208;}
+#progress-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:300;}
+#progress-fill{height:100%;background:var(--gold-l);transition:width 0.4s ease;width:0%;}
+#stage{padding:5.5rem 1rem 4rem;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;}
+.page{display:none;max-width:860px;width:100%;animation:pageIn 0.5s ease both;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.doc-shell{position:relative;}
+.doc-shadow{position:absolute;inset:14px 10px -10px;background:#000;border-radius:2px;filter:blur(22px);opacity:0.65;z-index:0;}
+.doc{position:relative;z-index:1;background:var(--parch);border:1px solid var(--border);border-radius:1px;overflow:hidden;}
+.band-top{background:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:0.5rem 2rem;font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(201,168,76,0.65);}
+.band-bottom{background:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:0.5rem 2rem;font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,168,76,0.5);}
+.doc-body{padding:3rem 4rem 3.5rem;}
+@media(max-width:600px){.doc-body{padding:2rem 1.5rem 2.5rem;}}
+.fell{font-family:'IM Fell English',serif;}
+.mono{font-family:'Courier Prime',monospace;}
+.doc-title{font-family:'IM Fell English',serif;font-size:2rem;color:var(--ink);line-height:1.2;text-align:center;}
+.doc-sub{font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-light);text-align:center;margin-top:0.2rem;}
+.orn{text-align:center;color:var(--gold);font-size:1.1rem;letter-spacing:0.3em;margin:1.1rem 0;user-select:none;}
+.rule{border:none;border-top:1px solid var(--rule);margin:1rem 0;}
+.rule-d{border:none;border-top:3px double var(--gold);margin:1.5rem 0;}
+.body-text{font-size:0.9rem;line-height:1.9;color:var(--ink-mid);text-align:justify;hyphens:auto;}
+.indent{text-indent:2rem;}
+.sec-label{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.25rem;display:flex;align-items:center;gap:0.75rem;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+.sec-h{font-family:'IM Fell English',serif;font-size:1.2rem;color:var(--ink);margin-bottom:0.6rem;}
+.section{margin:2rem 0 0;}
+.parties-wrap{margin:1.5rem 0;padding:1.25rem 1.5rem;border-left:4px solid var(--gold);background:rgba(139,105,20,0.04);}
+.p-label{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+.p-name{font-family:'IM Fell English',serif;font-size:1.15rem;color:var(--ink);}
+.p-role{font-family:'Libre Baskerville',serif;font-style:italic;font-size:0.82rem;color:var(--ink-light);margin-bottom:0.6rem;}
+.and-div{font-family:'IM Fell English',serif;font-size:1rem;color:var(--gold);text-align:center;margin:0.4rem 0;letter-spacing:0.3em;}
+.stamp-box{border:2px dashed var(--border);background:var(--parch-dd);text-align:center;padding:1.25rem;margin:1.25rem 0;font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-light);}
+.notary-box{border:2px solid var(--ink);background:var(--parch-d);text-align:center;padding:2rem 1.5rem;margin-top:1.75rem;font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-light);}
+.clause-list{list-style:none;padding:0;margin:0.5rem 0;}
+.clause-list li{display:flex;gap:1rem;font-size:0.87rem;line-height:1.75;color:var(--ink-mid);padding:0.55rem 0;border-bottom:1px solid var(--parch-dd);}
+.clause-list li:last-child{border-bottom:none;}
+.c-num{font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--gold);letter-spacing:0.1em;min-width:2.8rem;padding-top:0.2rem;}
+.c-txt strong{font-family:'Courier Prime',monospace;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:0.12rem;}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin:1rem 0;}
+@media(max-width:540px){.fin-grid{grid-template-columns:1fr;}}
+.fin-card{background:var(--parch-d);border:1px solid var(--border);padding:1rem 1.2rem;}
+.fc-label{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-light);margin-bottom:0.2rem;}
+.fc-val{font-family:'IM Fell English',serif;font-size:1.35rem;color:var(--ink);}
+.fc-sub{font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--ink-light);margin-top:0.1rem;}
+.formula-box{background:var(--ink);color:var(--gold-l);font-family:'Courier Prime',monospace;font-size:1rem;text-align:center;padding:1.25rem 1.5rem;margin:1.1rem 0;border:1px solid var(--gold);}
+.formula-box .f-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-light);margin-bottom:0.35rem;}
+.tbl-wrap{overflow-x:auto;margin:1.1rem 0;}
+.emi-tbl{width:100%;border-collapse:collapse;font-family:'Courier Prime',monospace;font-size:0.8rem;}
+.emi-tbl thead tr{background:var(--ink);color:var(--gold-l);}
+.emi-tbl thead th{padding:0.55rem 1.25rem;letter-spacing:0.14em;text-transform:uppercase;font-size:0.62rem;text-align:left;border:1px solid var(--gold);}
+.emi-tbl tbody tr{border-bottom:1px solid var(--parch-dd);}
+.emi-tbl tbody tr:nth-child(even){background:var(--parch-d);}
+.emi-tbl tbody td{padding:0.5rem 1.25rem;color:var(--ink-mid);border:1px solid var(--parch-dd);}
+.emi-tbl tbody td:last-child{text-align:right;font-weight:bold;color:var(--ink);}
+.total-box{border:2px solid var(--gold);background:rgba(139,105,20,0.06);padding:1.2rem 1.75rem;margin:1.1rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;}
+.tot-label{font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-light);}
+.tot-val{font-family:'IM Fell English',serif;font-size:1.45rem;color:var(--ink);}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;}
+@media(max-width:500px){.sig-grid{grid-template-columns:1fr;}}
+.sig-block .sb-name{font-family:'IM Fell English',serif;font-size:1rem;font-weight:bold;color:var(--ink);margin-bottom:0.15rem;}
+.sig-block .sb-role{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.9rem;}
+.sig-line{border-bottom:1.5px solid var(--ink);margin:2rem 0 0.3rem;}
+.sig-lbl{font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-light);}
+.date-lbl{font-family:'Courier Prime',monospace;font-size:0.68rem;color:var(--ink-light);margin-top:0.5rem;}
+.envelope-wrap{display:flex;flex-direction:column;align-items:center;padding:3rem 1rem 4rem;gap:2rem;}
+.envelope{width:100%;max-width:580px;background:var(--parch-d);border:1.5px solid var(--border);border-radius:2px;padding:0;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.5);}
+.env-flap{height:0;border-left:290px solid transparent;border-right:290px solid transparent;border-top:160px solid var(--parch-dd);position:relative;z-index:2;}
+@media(max-width:620px){.env-flap{border-left-width:calc(50vw - 30px);border-right-width:calc(50vw - 30px);}}
+.env-flap-seal{position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,220,180,0.9);font-family:'Courier Prime',monospace;font-size:0.45rem;letter-spacing:0.1em;text-transform:uppercase;text-align:center;gap:2px;z-index:3;border:2px solid rgba(255,180,120,0.3);}
+.env-flap-seal .s-star{font-size:1.1rem;line-height:1;}
+.env-body{background:var(--parch);padding:2rem 2.5rem 2rem;border-top:1px solid var(--parch-dd);}
+.env-postmark{position:absolute;top:12px;right:16px;width:70px;height:70px;border-radius:50%;border:2px solid var(--ink-light);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Courier Prime',monospace;font-size:0.42rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);text-align:center;line-height:1.4;opacity:0.6;}
+.env-stamp{position:absolute;top:10px;right:100px;width:52px;height:62px;border:1.5px solid var(--border);background:var(--parch-dd);display:flex;align-items:center;justify-content:center;font-family:'Courier Prime',monospace;font-size:0.42rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);text-align:center;opacity:0.7;}
+.env-from{font-family:'Courier Prime',monospace;font-size:0.65rem;line-height:1.7;color:var(--ink-light);margin-bottom:1.5rem;}
+.env-to{font-family:'Libre Baskerville',serif;font-size:0.95rem;line-height:1.7;color:var(--ink);border-left:3px solid var(--gold);padding-left:0.75rem;}
+.env-to .env-to-name{font-family:'IM Fell English',serif;font-size:1.1rem;font-weight:bold;}
+.env-re{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);}
+.env-cta{background:var(--ink);color:var(--gold-l);font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;border:1px solid var(--gold);border-radius:1px;padding:0.75rem 2rem;cursor:pointer;transition:background 0.2s,color 0.2s;align-self:center;}
+.env-cta:hover{background:var(--gold);color:var(--ink);}
+.env-notice{font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,168,76,0.4);text-align:center;}
+.letterhead-addr{font-family:'Courier Prime',monospace;font-size:0.7rem;line-height:1.8;color:var(--ink-light);margin-bottom:1.5rem;}
+.salutation{font-family:'IM Fell English',serif;font-size:1rem;color:var(--ink);margin:1rem 0 0.5rem;}
+.info-box{border:1px solid var(--gold);background:rgba(139,105,20,0.05);padding:1rem 1.25rem;margin:1rem 0;}
+.info-box .ib-head{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+.warn-box{border:2px solid var(--red);background:rgba(139,26,26,0.04);padding:1rem 1.25rem;margin:1rem 0;}
+.warn-box .wb-head{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--red);margin-bottom:0.4rem;}
+.num-list{list-style:none;padding:0;margin:0.75rem 0;}
+.num-list li{display:flex;gap:1rem;padding:0.4rem 0;font-size:0.88rem;line-height:1.75;color:var(--ink-mid);}
+.nl-n{font-family:'Courier Prime',monospace;font-size:0.7rem;color:var(--gold);min-width:1.5rem;}
+.page-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding:0 0.5rem;flex-wrap:wrap;gap:0.75rem;}
+.btn-nav{font-family:'Courier Prime',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-l);background:rgba(20,12,3,0.85);border:1px solid var(--gold);border-radius:2px;padding:0.6rem 1.4rem;cursor:pointer;transition:background 0.18s,color 0.18s;backdrop-filter:blur(4px);}
+.btn-nav:hover{background:var(--gold);color:var(--ink);}
+.page-indicator{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(201,168,76,0.5);}
+@media print{
+  body{background:white;padding:0;}
+  #navbar,#progress-bar,.page-nav,.env-cta{display:none!important;}
+  #stage{padding:0;}
+  .page{display:block!important;margin-bottom:3rem;}
+  .doc-shadow{display:none;}
+  .band-top,.band-bottom,.formula-box,.emi-tbl thead tr{print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<nav id="navbar">
+  <div class="nav-brand">Das &amp; Choudhury</div>
+  <div class="nav-steps">
+    <div class="nav-step active" onclick="goTo(0)"><span class="step-n">1</span>Envelope</div>
+    <div class="nav-step" onclick="goTo(1)"><span class="step-n">2</span>Cover Letter</div>
+    <div class="nav-step" onclick="goTo(2)"><span class="step-n">3</span>Notice of Service</div>
+    <div class="nav-step" onclick="goTo(3)"><span class="step-n">4</span>Terms &amp; Conditions</div>
+    <div class="nav-step" onclick="goTo(4)"><span class="step-n">5</span>Loan Agreement</div>
+    <div class="nav-step" onclick="goTo(5)"><span class="step-n">6</span>Execution</div>
+  </div>
+  <button class="nav-print" onclick="window.print()">&#128438; Print All</button>
+</nav>
+
+<div id="stage">
+
+<!-- PAGE 0: ENVELOPE -->
+<div class="page active" id="page-0">
+  <div class="envelope-wrap">
+    <div style="text-align:center;">
+      <div class="orn">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+      <div style="font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.45);">Official Legal Correspondence — Confidential</div>
+    </div>
+
+    <div class="envelope">
+      <div style="position:relative;">
+        <div class="env-flap"></div>
+        <div class="env-flap-seal">
+          <span class="s-star">&#9733;</span>
+          <span>Official</span><span>Seal</span>
+        </div>
+      </div>
+      <div class="env-stamp">Postage<br/>Paid<br/>India</div>
+      <div class="env-postmark">Kolkata<br/>West Bengal<br/>India<br/>&#9632; &#9632; &#9632;<br/>2024</div>
+      <div class="env-body">
+        <div class="env-from">
+          Mr. Anirban Das<br/>
+          [Address Line 1]<br/>
+          Kolkata, West Bengal — 700 001<br/><br/>
+          <span style="letter-spacing:0.12em;text-transform:uppercase;font-size:0.6rem;">Lender</span>
+        </div>
+        <div class="env-to">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;">To be delivered to:</div>
+          <div class="env-to-name">Mr. Rhitambhar Choudhury</div>
+          [Address Line 1]<br/>
+          Kolkata, West Bengal — 700 0XX
+        </div>
+        <div class="env-re">
+          Re: Loan Agreement — Ref. No. LA/2024/001<br/>
+          <span style="color:var(--red);font-size:0.58rem;">&#9632; CONFIDENTIAL — ADDRESSEE ONLY</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+      <button class="env-cta" onclick="goTo(1)">Open Envelope &rarr;</button>
+      <div class="env-notice">This envelope contains legally binding documentation. Proceed with full attention.</div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <span></span>
+    <span class="page-indicator">Document 1 of 6</span>
+    <button class="btn-nav" onclick="goTo(1)">Cover Letter &rarr;</button>
+  </div>
+</div>
+
+
+<!-- PAGE 1: COVER LETTER -->
+<div class="page" id="page-1">
+  <div class="doc-shell">
+    <div class="doc-shadow"></div>
+    <div class="doc">
+      <div class="band-top"><span>Confidential</span><span>Cover Letter</span><span>Ref: LA/2024/001</span></div>
+      <div class="doc-body">
+        <div class="letterhead-addr">
+          Mr. Anirban Das<br/>
+          [Address Line 1], Kolkata, West Bengal, India — 700 001<br/>
+          Contact: [Phone] &nbsp;|&nbsp; [Email]
+        </div>
+        <div class="letterhead-addr" style="text-align:right;">Date: _____________, 20____</div>
+
+        <div class="orn">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+
+        <div class="letterhead-addr">
+          <strong>To,</strong><br/>
+          Mr. Rhitambhar Choudhury<br/>
+          [Address Line 1], Kolkata, West Bengal, India — 700 0XX
+        </div>
+
+        <div class="salutation">Dear Mr. Choudhury,</div>
+
+        <div style="font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">
+          Subject: Formal Tender of Loan Agreement — Ref. No. LA/2024/001
+        </div>
+
+        <p class="body-text indent">I write to you in my capacity as Lender, pursuant to the negotiations and mutual understandings that have transpired between us over the preceding period. Enclosed within this correspondence, you will find the complete and executed package of legal instruments constituting our Loan Agreement, duly prepared and tendered for your review, acceptance, and execution.</p>
+
+        <p class="body-text indent" style="margin-top:0.9rem;">The enclosed documentation has been prepared with the utmost care and in accordance with the applicable laws of the Republic of India, particularly as they pertain to the State of West Bengal. It is my sincere desire that this Agreement reflect the good faith and mutual benefit which underpins our arrangement, and that all obligations arising hereunder be discharged in a spirit of cooperation and timely compliance.</p>
+
+        <p class="body-text indent" style="margin-top:0.9rem;">You are respectfully requested to carefully review each document in the order presented, affix your signature and date at all designated execution points, and retain a complete copy for your records. A copy duly executed by both parties shall constitute the binding and operative Agreement between us.</p>
+
+        <hr class="rule" style="margin:1.25rem 0;"/>
+
+        <div class="info-box">
+          <div class="ib-head">Contents of this Envelope</div>
+          <ul class="num-list">
+            <li><span class="nl-n">01.</span>This Cover Letter</li>
+            <li><span class="nl-n">02.</span>Notice of Service and Acknowledgement of Receipt</li>
+            <li><span class="nl-n">03.</span>Terms and Conditions — Full Text (Clauses 9.1–9.15)</li>
+            <li><span class="nl-n">04.</span>Loan Agreement — Principal Instrument (Ref. LA/2024/001)</li>
+            <li><span class="nl-n">05.</span>Execution Page with Signature Blocks, Witness Attestation &amp; Notarial Certificate</li>
+          </ul>
+        </div>
+
+        <p class="body-text indent" style="margin-top:0.9rem;">Should you have any queries, require clarification on any provision, or wish to discuss any aspect of the enclosed instruments prior to execution, you are requested to communicate the same in writing within seven (7) days of receipt. Failure to raise any objection within the said period shall be deemed acceptance of the terms as presented.</p>
+
+        <div style="margin-top:1.75rem;">
+          <p class="body-text" style="margin-bottom:1.75rem;">Yours faithfully and in good standing,</p>
+          <div class="sig-line" style="max-width:220px;"></div>
+          <div style="font-family:'IM Fell English',serif;font-size:1rem;color:var(--ink);margin-top:0.3rem;">Mr. Anirban Das</div>
+          <div style="font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);">Lender</div>
+          <div class="date-lbl" style="margin-top:0.4rem;">Date: ____________________</div>
+        </div>
+
+        <div class="orn" style="margin-top:2rem;">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+        <div style="text-align:center;font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-light);">This cover letter forms part of binding instrument Ref. LA/2024/001</div>
+      </div>
+      <div class="band-bottom"><span>Cover Letter — Page 1 of 1</span><span>Confidential</span><span>LA/2024/001</span></div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-nav" onclick="goTo(0)">&larr; Envelope</button>
+    <span class="page-indicator">Document 2 of 6</span>
+    <button class="btn-nav" onclick="goTo(2)">Notice of Service &rarr;</button>
+  </div>
+</div>
+
+
+<!-- PAGE 2: NOTICE OF SERVICE -->
+<div class="page" id="page-2">
+  <div class="doc-shell">
+    <div class="doc-shadow"></div>
+    <div class="doc">
+      <div class="band-top"><span>Official Notice</span><span>Notice of Service</span><span>Ref: LA/2024/001-NS</span></div>
+      <div class="doc-body">
+        <div class="doc-title">Notice of Service</div>
+        <div class="doc-sub">and Acknowledgement of Receipt</div>
+        <div class="orn">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+
+        <div class="stamp-box">&#9733; &nbsp; Affix Non-Judicial Stamp Paper Here &nbsp; &#9733;<br/><span style="font-size:0.55rem;">(Denomination as applicable under the Indian Stamp Act, 1899)</span></div>
+
+        <div class="parties-wrap">
+          <div class="p-label">Serving Party</div>
+          <div class="p-name">Mr. Anirban Das</div>
+          <div class="p-role">Lender — Initiating Party to Loan Agreement LA/2024/001</div>
+          <div class="and-div">— Serving Upon —</div>
+          <div class="p-name">Mr. Rhitambhar Choudhury</div>
+          <div class="p-role">Borrower — Receiving Party</div>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Article I</div>
+          <div class="sec-h">Declaration of Service</div>
+          <p class="body-text indent">TAKE NOTICE that on this _____ day of _____________, 20____, the Lender, Mr. Anirban Das, acting in his own capacity and in accordance with the provisions of applicable Indian law, has caused to be duly served upon Mr. Rhitambhar Choudhury, Borrower, the complete set of documents constituting the Loan Agreement referenced above, along with all ancillary instruments, schedules, and conditions thereto appended.</p>
+          <p class="body-text indent" style="margin-top:0.9rem;">This service is made in accordance with Section 9.13 of the Loan Agreement (Notices) and is intended to place the Borrower on formal notice of all terms, obligations, and rights arising from the said Agreement, with effect from the date of receipt hereof.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Article II</div>
+          <div class="sec-h">Method of Service</div>
+          <ul class="clause-list">
+            <li><span class="c-num">2.1</span><div class="c-txt"><strong>Mode of Delivery</strong>Documents are served by: (a) physical delivery by hand, (b) registered post with acknowledgement due, or (c) courier with signed confirmation, whichever applies on the date of service.</div></li>
+            <li><span class="c-num">2.2</span><div class="c-txt"><strong>Date of Effect</strong>Service shall be deemed effective upon actual receipt, or within forty-eight (48) hours of postal dispatch to the Borrower's last known address.</div></li>
+            <li><span class="c-num">2.3</span><div class="c-txt"><strong>Obligation to Notify Change of Address</strong>The Borrower must notify the Lender in writing of any change of address within seven (7) days thereof. Failure to do so shall not invalidate service to the last known address.</div></li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Article III</div>
+          <div class="sec-h">Documents Served</div>
+          <ul class="num-list">
+            <li><span class="nl-n">i.</span>Cover Letter dated _____________, 20____</li>
+            <li><span class="nl-n">ii.</span>This Notice of Service and Acknowledgement (Ref. LA/2024/001-NS)</li>
+            <li><span class="nl-n">iii.</span>Terms and Conditions — 15 Clauses, Sections 9.1–9.15</li>
+            <li><span class="nl-n">iv.</span>Principal Loan Agreement — Ref. LA/2024/001, 9 Sections</li>
+            <li><span class="nl-n">v.</span>Execution Page — Signatures, Witness Attestation &amp; Notarial Certificate</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Article IV</div>
+          <div class="sec-h">Legal Consequences of Receipt</div>
+          <div class="warn-box">
+            <div class="wb-head">&#9656; Important Legal Notice to the Borrower</div>
+            <p class="body-text" style="font-size:0.85rem;">Upon receipt and execution of the enclosed Loan Agreement, the Borrower becomes legally bound by all terms, conditions, obligations, interest provisions, default clauses, and arbitration mechanisms contained therein. The Borrower's obligations shall be enforceable by the Lender and shall bind the Borrower's legal heirs, successors, and assigns. In the event of wilful non-compliance, the Lender reserves the right to initiate proceedings before the courts of Kolkata, West Bengal, or invoke arbitration under the Arbitration and Conciliation Act, 1996.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Article V</div>
+          <div class="sec-h">Acknowledgement of Receipt</div>
+          <p class="body-text" style="margin-bottom:1rem;">The Borrower is requested to execute this Acknowledgement and return a signed copy to the Lender within seven (7) days of receipt:</p>
+          <div style="border:1px solid var(--border);padding:1.5rem;background:var(--parch-d);">
+            <p class="body-text" style="margin-bottom:1.25rem;">I, Mr. Rhitambhar Choudhury, hereby acknowledge receipt of the complete set of legal documents enumerated in Article III of this Notice, on this _____ day of _____________, 20____, at [address of receipt]. I confirm that I have had the opportunity to review the said documents and that receipt has been voluntary and uncoerced.</p>
+            <div class="sig-grid">
+              <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-lbl">Signature of Borrower</div>
+                <div class="date-lbl">Date: ____________________</div>
+              </div>
+              <div class="sig-block">
+                <div class="sig-line"></div>
+                <div class="sig-lbl">Signature of Witness</div>
+                <div class="date-lbl">Date: ____________________</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="orn" style="margin-top:2rem;">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+      </div>
+      <div class="band-bottom"><span>Notice of Service — Page 1 of 1</span><span>Confidential</span><span>LA/2024/001-NS</span></div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-nav" onclick="goTo(1)">&larr; Cover Letter</button>
+    <span class="page-indicator">Document 3 of 6</span>
+    <button class="btn-nav" onclick="goTo(3)">Terms &amp; Conditions &rarr;</button>
+  </div>
+</div>
+
+
+<!-- PAGE 3: TERMS & CONDITIONS -->
+<div class="page" id="page-3">
+  <div class="doc-shell">
+    <div class="doc-shadow"></div>
+    <div class="doc">
+      <div class="band-top"><span>Binding Instrument</span><span>Terms &amp; Conditions</span><span>Ref: LA/2024/001-TC</span></div>
+      <div class="doc-body">
+        <div class="doc-title">Terms and Conditions</div>
+        <div class="doc-sub">Governing the Loan Agreement — Mr. Anirban Das &amp; Mr. Rhitambhar Choudhury</div>
+        <div class="orn">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+
+        <p class="body-text indent">The following Terms and Conditions constitute an integral and inseverable part of Loan Agreement Ref. LA/2024/001. By executing the Agreement, the Borrower irrevocably accepts and undertakes to be bound by each and every one of the following Terms, in their entirety, without reservation or qualification.</p>
+
+        <hr class="rule-d"/>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.1</div>
+          <div class="sec-h">Payment Schedule</div>
+          <p class="body-text indent">All Equated Monthly Instalments (EMI) must be tendered and credited to the Lender's designated account no later than the fifth (5th) day of each calendar month. Time shall be of the essence. Should the fifth day fall on a public holiday or bank non-working day, payment shall advance to the immediately preceding working day. No grace period shall be implied unless expressly granted in writing by the Lender.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.2</div>
+          <div class="sec-h">Inflation Indexation</div>
+          <p class="body-text indent">The base monthly EMI of INR 500/- shall be subject to upward revision at 5% per annum, compounded annually, per the formula <em>EMI(n) = 500 × (1.05)<sup>n</sup></em>. This indexation applies automatically on the first day of each new loan year, without further notice from the Lender. Any revision of the indexation rate requires a written amendment under Clause 9.12; in its absence, the five percent rate prevails.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.3</div>
+          <div class="sec-h">Interest Application</div>
+          <p class="body-text indent">All amounts outstanding and overdue shall accrue interest at 6% per annum, compounded annually, from the day following the due date until full discharge. Interest applies to overdue amounts independently of, and in addition to, any late payment penalty under Clause 9.4.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.4</div>
+          <div class="sec-h">Late Payment Penalty</div>
+          <p class="body-text indent">Without prejudice to any other remedy, a penalty of two percent (2%) of the overdue instalment shall be levied for each calendar month or part thereof during which any instalment remains unpaid beyond its due date. This penalty is penal in nature and does not constitute a cap on the Lender's right to recover all losses consequent upon the Borrower's default.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.5</div>
+          <div class="sec-h">Prepayment</div>
+          <p class="body-text indent">The Borrower may prepay the outstanding loan balance in whole or in part, without penalty, provided thirty (30) calendar days' written notice is given to the Lender before the proposed prepayment date. Partial prepayments shall reduce the outstanding principal, applied first against accrued interest and penalties. A revised amortisation schedule shall be issued within fifteen (15) days of receipt of any partial prepayment.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.6</div>
+          <div class="sec-h">Default</div>
+          <div class="warn-box">
+            <div class="wb-head">&#9656; Default Trigger — Mandatory Attention</div>
+            <p class="body-text" style="font-size:0.85rem;margin-top:0.3rem;">Three (3) consecutive missed monthly instalments shall constitute an Event of Default. Upon such event, the entire outstanding principal, together with all accrued interest, penalties, costs, and charges, becomes immediately due and payable in full without further notice. The Lender's rights upon default are cumulative and not mutually exclusive.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.7</div>
+          <div class="sec-h">Assignment</div>
+          <p class="body-text indent">The Lender may assign, transfer, or novate all or any part of its rights under this Agreement to any third party without the Borrower's consent, and shall notify the Borrower within thirty (30) days thereof. The Borrower shall not assign, transfer, or delegate any obligation or right hereunder without the Lender's express prior written consent, which may be withheld in the Lender's sole discretion.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.8</div>
+          <div class="sec-h">Force Majeure</div>
+          <p class="body-text indent">Neither party shall be held in breach to the extent that failure to perform is directly caused by events beyond their reasonable control, including acts of God, earthquakes, floods, epidemics, pandemics, wars, civil disturbances, or governmental decrees. The affected party must give written notice within seventy-two (72) hours of such event and use all reasonable endeavours to mitigate its effects.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.9</div>
+          <div class="sec-h">Dispute Resolution</div>
+          <p class="body-text indent">Any dispute arising out of or in connection with this Agreement shall be referred to and finally resolved by binding arbitration under the Arbitration and Conciliation Act, 1996. The seat shall be Kolkata, West Bengal; the language of arbitration shall be English. The arbitral award shall be final, binding, and enforceable in any court of competent jurisdiction.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.10</div>
+          <div class="sec-h">Jurisdiction</div>
+          <p class="body-text indent">Subject to Clause 9.9, the courts of Kolkata, West Bengal shall have exclusive jurisdiction over all proceedings arising out of or in connection with this Agreement. Each party irrevocably submits to such jurisdiction and waives any objection to the laying of venue of any proceedings therein.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.11</div>
+          <div class="sec-h">Severability</div>
+          <p class="body-text indent">If any provision is held invalid, illegal, or unenforceable by any court or arbitral tribunal, it shall be deemed severed from the Agreement without affecting the validity, legality, or enforceability of the remaining provisions, which shall continue in full force and effect.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.12</div>
+          <div class="sec-h">Amendment</div>
+          <p class="body-text indent">No modification, amendment, or waiver of this Agreement shall be valid unless made in writing, specifically referencing the clause amended, and duly signed by both parties. No oral representation or course of dealing shall be deemed to modify the terms hereof.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.13</div>
+          <div class="sec-h">Notices</div>
+          <p class="body-text indent">All formal notices, demands, and communications shall be in writing and delivered by hand, registered post, or such other agreed means. A notice shall be effective upon actual receipt. Notices shall be directed to the addresses of the parties as set forth herein, or such other address as may be notified in writing.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.14</div>
+          <div class="sec-h">Entire Agreement</div>
+          <p class="body-text indent">This Agreement, together with all schedules and documents incorporated by reference, constitutes the entire agreement between the parties and supersedes all prior negotiations, representations, warranties, and agreements, whether oral or written, relating to the same subject matter.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Clause 9.15</div>
+          <div class="sec-h">Binding Effect</div>
+          <p class="body-text indent">This Agreement shall be binding upon and shall enure to the benefit of both parties and their respective legal heirs, personal representatives, executors, administrators, successors-in-interest, and permitted assigns. This clause survives the death, incapacity, or insolvency of either party.</p>
+        </div>
+
+        <hr class="rule-d"/>
+
+        <div class="info-box">
+          <div class="ib-head">Declaration of Understanding</div>
+          <p class="body-text" style="font-size:0.85rem;">By proceeding to execute the principal Loan Agreement, the Borrower declares that he has read, understood, and voluntarily agreed to each of the above Terms, has had the opportunity to seek independent legal counsel, and executes the Agreement freely and without duress.</p>
+        </div>
+
+        <div class="orn" style="margin-top:2rem;">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+        <div style="text-align:center;font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-light);">End of Terms and Conditions — Ref. LA/2024/001-TC</div>
+      </div>
+      <div class="band-bottom"><span>Terms &amp; Conditions — Page 1 of 1</span><span>Confidential</span><span>LA/2024/001-TC</span></div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-nav" onclick="goTo(2)">&larr; Notice of Service</button>
+    <span class="page-indicator">Document 4 of 6</span>
+    <button class="btn-nav" onclick="goTo(4)">Loan Agreement &rarr;</button>
+  </div>
+</div>
+
+
+<!-- PAGE 4: LOAN AGREEMENT -->
+<div class="page" id="page-4">
+  <div class="doc-shell">
+    <div class="doc-shadow"></div>
+    <div class="doc">
+      <div class="band-top"><span>Principal Instrument</span><span>Loan Agreement</span><span>Ref: LA/2024/001</span></div>
+      <div class="doc-body">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem;">
+          <div style="width:110px;height:65px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-light);background:var(--parch-d);">[ Logo ]</div>
+          <div style="width:70px;height:70px;border-radius:50%;border:2.5px solid var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);font-family:'Courier Prime',monospace;font-size:0.48rem;letter-spacing:0.08em;text-transform:uppercase;text-align:center;gap:2px;background:var(--parch-d);">
+            <span style="font-size:0.9rem;line-height:1;">&#9733;</span><span>Official</span><span>Seal</span>
+          </div>
+        </div>
+
+        <div class="orn">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+        <div class="doc-title">Loan Agreement</div>
+        <div class="doc-sub">Executed on Non-Judicial Stamp Paper — State of West Bengal</div>
+        <div style="text-align:center;font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.12em;color:var(--ink-light);margin-top:0.25rem;">Reference No. LA/2024/001 &nbsp;|&nbsp; Jurisdiction: Kolkata &nbsp;|&nbsp; Governed by Indian Law</div>
+
+        <hr class="rule-d"/>
+        <div class="stamp-box">&#9733; &nbsp; Stamp Duty Area — Affix Non-Judicial Stamp Paper Here &nbsp; &#9733;</div>
+
+        <p class="body-text indent" style="margin-top:1.25rem;">This Agreement is made and entered into on this <strong>_____</strong> day of <strong>_________________</strong>, in the year 20<strong>_____</strong>, at Kolkata, West Bengal, India.</p>
+
+        <div class="parties-wrap">
+          <div class="p-label">Between</div>
+          <div class="p-name">Mr. Anirban Das</div>
+          <div class="p-role">Son of [Father's Name], residing at [Full Address], Kolkata — hereinafter referred to as the "Lender," which expression shall include his heirs, executors, administrators, legal representatives, and assigns.</div>
+          <div class="and-div">— AND —</div>
+          <div class="p-name">Mr. Rhitambhar Choudhury</div>
+          <div class="p-role">Son of [Father's Name], residing at [Full Address], Kolkata — hereinafter referred to as the "Borrower," which expression shall include his heirs, executors, administrators, legal representatives, and assigns.</div>
+        </div>
+
+        <p class="body-text indent">WHEREAS the Lender is willing to advance a loan to the Borrower on the terms hereinafter contained; AND WHEREAS the Borrower has requested the Lender to advance the said loan; NOW THEREFORE, in consideration of the mutual covenants and undertakings herein contained, and for other good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, the parties agree as follows:</p>
+
+        <hr class="rule"/>
+
+        <div class="section">
+          <div class="sec-label">Section I</div>
+          <div class="sec-h">Financial Terms</div>
+          <div class="fin-grid">
+            <div class="fin-card"><div class="fc-label">Base Monthly EMI</div><div class="fc-val">INR 500</div><div class="fc-sub">Per month — Year 1 of Agreement</div></div>
+            <div class="fin-card"><div class="fc-label">Inflation Escalation</div><div class="fc-val">5% p.a.</div><div class="fc-sub">Fixed, compounded annually</div></div>
+            <div class="fin-card"><div class="fc-label">Interest on Arrears</div><div class="fc-val">6% p.a.</div><div class="fc-sub">On outstanding dues, compounded annually</div></div>
+            <div class="fin-card"><div class="fc-label">Total Loan Duration</div><div class="fc-val">100 Years</div><div class="fc-sub">Equivalent to 1,200 calendar months</div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section II</div>
+          <div class="sec-h">EMI Adjustment Mechanism</div>
+          <p class="body-text indent">The monthly EMI shall increase at the end of each completed loan year per the following formula, binding upon the Borrower and his successors without further notice:</p>
+          <div class="formula-box">
+            <div class="f-label">Governing Escalation Formula</div>
+            EMI(n) = INR 500 &times; (1.05)<sup>n</sup>
+          </div>
+          <p class="body-text indent">Where <em>n</em> is the number of completed years from the commencement date. The adjusted EMI becomes payable from the first month of each new loan year.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section III</div>
+          <div class="sec-h">Computed EMI Schedule</div>
+          <div class="tbl-wrap">
+            <table class="emi-tbl">
+              <thead><tr><th>Year No.</th><th>Monthly EMI (INR)</th></tr></thead>
+              <tbody>
+                <tr><td>Year 1</td><td>500</td></tr>
+                <tr><td>Year 10</td><td>814</td></tr>
+                <tr><td>Year 20</td><td>1,326</td></tr>
+                <tr><td>Year 30</td><td>2,160</td></tr>
+                <tr><td>Year 40</td><td>3,520</td></tr>
+                <tr><td>Year 50</td><td>5,735</td></tr>
+                <tr><td>Year 60</td><td>9,350</td></tr>
+                <tr><td>Year 75</td><td>20,900</td></tr>
+                <tr><td>Year 90</td><td>46,700</td></tr>
+                <tr><td>Year 100</td><td>65,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section IV</div>
+          <div class="sec-h">Total Estimated Repayment</div>
+          <div class="total-box">
+            <div>
+              <div class="tot-label">Estimated Total Nominal Repayment</div>
+              <div class="tot-val">INR 2,50,00,000 — INR 3,20,00,000</div>
+            </div>
+            <div class="tot-label" style="text-align:right;">Over full 100-year term<br/>Subject to actual payments</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section V</div>
+          <div class="sec-h">Interest Clause</div>
+          <p class="body-text indent">All outstanding and overdue amounts shall accrue interest at 6% per annum, compounded annually, until full and final repayment. Interest applies automatically upon default without further demand or notice from the Lender.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section VI</div>
+          <div class="sec-h">Binding Nature</div>
+          <p class="body-text indent">This Agreement is irrevocable and binding upon the legal heirs, successors-in-interest, executors, administrators, and permitted assigns of both parties. The obligations herein shall survive the death or incapacity of any party and devolve upon such party's estate and successors.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section VII</div>
+          <div class="sec-h">Events of Default</div>
+          <ul class="clause-list" style="margin-top:0.5rem;">
+            <li><span class="c-num">7.1</span><div class="c-txt">Three (3) or more consecutive monthly instalments remaining unpaid beyond their respective due dates;</div></li>
+            <li><span class="c-num">7.2</span><div class="c-txt">The Borrower's insolvency, bankruptcy, or inability to meet financial obligations as they fall due;</div></li>
+            <li><span class="c-num">7.3</span><div class="c-txt">Any misrepresentation by the Borrower in connection with this Agreement or its execution;</div></li>
+            <li><span class="c-num">7.4</span><div class="c-txt">Failure to comply with any material obligation within thirty (30) days of written notice thereof.</div></li>
+          </ul>
+          <p class="body-text indent" style="margin-top:0.75rem;">Upon an Event of Default, the Lender may declare the entire outstanding balance immediately due and payable, initiate arbitral or court proceedings, or pursue any remedy available at law or in equity.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section VIII</div>
+          <div class="sec-h">Governing Law</div>
+          <p class="body-text indent">This Agreement shall be governed by the laws of the Republic of India, including the Indian Contract Act, 1872, the Transfer of Property Act, 1882, and the Arbitration and Conciliation Act, 1996. All disputes are subject to exclusive jurisdiction of the courts at Kolkata, West Bengal, subject to Clause 9.9.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-label">Section IX</div>
+          <div class="sec-h">Incorporation of Terms and Conditions</div>
+          <p class="body-text indent">The Terms and Conditions (Ref. LA/2024/001-TC) served upon and acknowledged by the Borrower are hereby incorporated into and form an inseverable part of this Agreement by reference. In any conflict between the Terms and this principal instrument, this instrument shall prevail to the extent of such conflict.</p>
+        </div>
+
+        <div class="orn" style="margin-top:2rem;">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+        <div style="text-align:center;font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-light);">End of Principal Instrument — Proceed to Execution Page</div>
+      </div>
+      <div class="band-bottom"><span>Loan Agreement — Page 1 of 1</span><span>Confidential</span><span>LA/2024/001</span></div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-nav" onclick="goTo(3)">&larr; Terms &amp; Conditions</button>
+    <span class="page-indicator">Document 5 of 6</span>
+    <button class="btn-nav" onclick="goTo(5)">Execution &rarr;</button>
+  </div>
+</div>
+
+
+<!-- PAGE 5: EXECUTION -->
+<div class="page" id="page-5">
+  <div class="doc-shell">
+    <div class="doc-shadow"></div>
+    <div class="doc">
+      <div class="band-top"><span>Execution Page</span><span>Signatures &amp; Attestation</span><span>Ref: LA/2024/001-EX</span></div>
+      <div class="doc-body">
+        <div class="doc-title">Execution Page</div>
+        <div class="doc-sub">In Witness Whereof the Parties have Hereunto Set Their Hands</div>
+        <div class="orn">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+
+        <p class="body-text indent">IN WITNESS WHEREOF, the parties hereto, being of full legal capacity and freely acting without coercion, misrepresentation, or undue influence, have executed this Loan Agreement and all instruments incorporated herein by reference, on the date and at the place first hereinabove written.</p>
+
+        <hr class="rule"/>
+
+        <div class="section">
+          <div class="sec-label">Part I</div>
+          <div class="sec-h">Execution by Principal Parties</div>
+          <div class="sig-grid">
+            <div class="sig-block">
+              <div class="sb-name">Mr. Anirban Das</div>
+              <div class="sb-role">Lender — Party of the First Part</div>
+              <div style="font-family:'Courier Prime',monospace;font-size:0.62rem;color:var(--ink-light);margin-bottom:0.4rem;">PAN: ____________ &nbsp;|&nbsp; Aadhaar: XXXX-XXXX-____</div>
+              <div class="sig-line"></div>
+              <div class="sig-lbl">Signature / Thumb Impression</div>
+              <div class="date-lbl">Place: ______________________</div>
+              <div class="date-lbl" style="margin-top:0.3rem;">Date: _______________________</div>
+            </div>
+            <div class="sig-block">
+              <div class="sb-name">Mr. Rhitambhar Choudhury</div>
+              <div class="sb-role">Borrower — Party of the Second Part</div>
+              <div style="font-family:'Courier Prime',monospace;font-size:0.62rem;color:var(--ink-light);margin-bottom:0.4rem;">PAN: ____________ &nbsp;|&nbsp; Aadhaar: XXXX-XXXX-____</div>
+              <div class="sig-line"></div>
+              <div class="sig-lbl">Signature / Thumb Impression</div>
+              <div class="date-lbl">Place: ______________________</div>
+              <div class="date-lbl" style="margin-top:0.3rem;">Date: _______________________</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="rule-d"/>
+
+        <div class="section">
+          <div class="sec-label">Part II</div>
+          <div class="sec-h">Attestation by Independent Witnesses</div>
+          <p class="body-text" style="margin-bottom:1rem;">The undersigned witnesses confirm they were present at the time of execution, have witnessed the signatures of both parties, and that such execution was made freely and voluntarily:</p>
+          <div class="sig-grid">
+            <div class="sig-block">
+              <div class="sb-name" style="font-size:0.9rem;">Witness No. 1</div>
+              <div class="sb-role">Independent Witness</div>
+              <div style="font-family:'Courier Prime',monospace;font-size:0.62rem;color:var(--ink-light);line-height:1.7;margin-bottom:0.5rem;">
+                Full Name: ____________________<br/>
+                Address: ______________________<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;______________________<br/>
+                ID Proof: _____________________
+              </div>
+              <div class="sig-line"></div>
+              <div class="sig-lbl">Signature</div>
+              <div class="date-lbl">Date: _______________________</div>
+            </div>
+            <div class="sig-block">
+              <div class="sb-name" style="font-size:0.9rem;">Witness No. 2</div>
+              <div class="sb-role">Independent Witness</div>
+              <div style="font-family:'Courier Prime',monospace;font-size:0.62rem;color:var(--ink-light);line-height:1.7;margin-bottom:0.5rem;">
+                Full Name: ____________________<br/>
+                Address: ______________________<br/>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;______________________<br/>
+                ID Proof: _____________________
+              </div>
+              <div class="sig-line"></div>
+              <div class="sig-lbl">Signature</div>
+              <div class="date-lbl">Date: _______________________</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="rule-d"/>
+
+        <div class="section">
+          <div class="sec-label">Part III</div>
+          <div class="sec-h">Notarial Certificate</div>
+          <p class="body-text indent" style="margin-bottom:1rem;">To be completed by a Notary Public or Registration Officer at the time of formal registration under applicable law:</p>
+          <div class="notary-box">
+            <span style="font-size:2rem;display:block;margin-bottom:0.5rem;color:var(--red);opacity:0.55;">&#9651;</span>
+            <div style="margin-bottom:0.6rem;">Notary Public / Registration Officer</div>
+            <div style="font-size:0.55rem;line-height:2;color:var(--ink-light);">
+              Name: _______________________________<br/>
+              Registration No.: ____________________<br/>
+              Office / Court: ______________________<br/>
+              Jurisdiction: ________________________
+            </div>
+            <div style="margin-top:1.5rem;border-top:1px dashed var(--border);padding-top:1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.12em;">Affix Official Seal &amp; Signature</div>
+              <div style="margin-top:1.75rem;border-top:1px solid var(--ink-light);display:inline-block;min-width:200px;">&nbsp;</div><br/>
+              <div style="font-size:0.55rem;margin-top:0.2rem;">Signature &amp; Official Seal</div>
+              <div style="font-size:0.55rem;margin-top:0.4rem;">Date of Registration: __________________</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="rule"/>
+
+        <div class="info-box" style="margin-top:1.5rem;">
+          <div class="ib-head">Document Checklist — For Registering Authority</div>
+          <ul class="num-list">
+            <li><span class="nl-n">&#9633;</span>Cover Letter — Signed and dated by Lender</li>
+            <li><span class="nl-n">&#9633;</span>Notice of Service — Acknowledged and signed by Borrower</li>
+            <li><span class="nl-n">&#9633;</span>Terms &amp; Conditions — Initialled on each page by both parties</li>
+            <li><span class="nl-n">&#9633;</span>Principal Loan Agreement — Signed on all pages by both parties</li>
+            <li><span class="nl-n">&#9633;</span>Execution Page — Signed by parties, witnesses, and Notary</li>
+            <li><span class="nl-n">&#9633;</span>Stamp Duty paid and Non-Judicial Stamp Paper affixed</li>
+            <li><span class="nl-n">&#9633;</span>ID proof copies of both parties attached</li>
+          </ul>
+        </div>
+
+        <div class="orn" style="margin-top:2rem;">&#10022; &nbsp; &#10022; &nbsp; &#10022;</div>
+        <div style="text-align:center;font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-light);">Finis — End of Legal Instrument Package — Ref. LA/2024/001</div>
+        <div style="text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:0.88rem;color:var(--ink-light);margin-top:0.4rem;">"Pacta sunt servanda — Agreements must be kept."</div>
+      </div>
+      <div class="band-bottom"><span>Execution Page — Final</span><span>Confidential</span><span>LA/2024/001-EX</span></div>
+    </div>
+  </div>
+  <div class="page-nav">
+    <button class="btn-nav" onclick="goTo(4)">&larr; Loan Agreement</button>
+    <span class="page-indicator">Document 6 of 6</span>
+    <button class="btn-nav" onclick="window.print()">&#128438; Print All Documents</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+var cur=0,tot=6;
+function goTo(n){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-step').forEach(function(s,i){
+    s.classList.remove('active','done');
+    if(i<n)s.classList.add('done');
+    if(i===n)s.classList.add('active');
+  });
+  document.getElementById('page-'+n).classList.add('active');
+  document.getElementById('progress-fill').style.width=((n+1)/tot*100)+'%';
+  cur=n;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
